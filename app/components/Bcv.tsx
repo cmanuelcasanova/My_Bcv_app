@@ -251,7 +251,7 @@ ${monto.toLocaleString('es-VE', {
   if (!dataF) return <LoadingModal color={"#0b1493"} size={"full"} />;
   if (error) return <Error />;
 
-  if (viewQR) return <QrModal onClosed={() => setViewQR(!viewQR)} message={`PAGO_MOVIL|${datosPagomovil?.Banco.value}|${datosPagomovil?.Telefono}|${datosPagomovil?.Cedula}|${calculo.toFixed(2)}`} />
+  if (viewQR) return <QrModal onClosed={() => setViewQR(!viewQR)} message={`${calculo.toFixed(2)}`} />
 
  // if (viewQR) return <QrModal onClosed={() => setViewQR(!viewQR)} message={`${datosPagomovil?.Banco.value}|${datosPagomovil?.Telefono}|${datosPagomovil?.Cedula}`} />
 
@@ -431,12 +431,24 @@ ${monto.toLocaleString('es-VE', {
                     Copiar
                   </button>
                 </div>
+               <div className="flex flex-wrap items-center justify-center gap-2">
+               
                 <div
-                  className="bg-white py-1 flex flex-wrap justify-center items-center gap-2 rounded-xl px-4"
+                  className="bg-white p-2 flex flex-wrap justify-center items-center gap-2 rounded-xl px-4"
                   onClick={() => shareWhatsapp(Formatear_Moneda(calculo))}>
                   {/*<FaShareAlt />*/}
                   <label className="text-black/90 font-bold"> Enviar... </label>
                   <FaWhatsapp className="text-green-500" size={25} />
+
+                </div>
+
+                   {<div
+                  className="bg-white flex flex-wrap justify-center items-center rounded-xl p-2"
+                  onClick={() => { setViewQR(true) }}>
+                  <label className="text-black/90 font-bold"></label>
+                  <ImQrcode className="text-black" size={25} />
+
+                </div> }
 
                 </div>
 
@@ -450,13 +462,7 @@ ${monto.toLocaleString('es-VE', {
 
                 </div>
 
-                {/*<div
-                  className="bg-white py-1 flex flex-wrap justify-center items-center rounded-xl p-2"
-                  onClick={() => { setViewQR(true) }}>
-                  <label className="text-black/90 font-bold"></label>
-                  <ImQrcode className="text-black" size={25} />
-
-                </div> */}
+             
 
               </div>
 
